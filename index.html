@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b5a33">
+<title>Ordini · Nuova Valdiflora · Crisantemi</title>
+<link rel="icon" href="img/icona.png">
+<link rel="apple-touch-icon" href="img/icona.png">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body class="bloccato">
+
+<header class="testata" id="testata" hidden>
+  <div class="t-riga">
+    <a class="t-marca" href="index.html" aria-label="Nuova Valdiflora"><img src="img/logo.png" alt="Nuova Valdiflora"><span>Ordini crisantemi <small>Catalogo 2027</small></span></a>
+    <div class="t-azioni">
+      <button class="t-cliente" id="btnCliente" type="button"><small>Cliente</small><b id="nomeCliente">Scegli…</b></button>
+      <button class="t-ordine" id="btnOrdine" type="button"><span class="lab-lungo">Il mio ordine</span><span class="lab-corto">Ordine</span> <span class="badge" id="badge">0</span></button>
+      <button class="link t-esci" id="btnEsci" type="button" title="Esci">Esci</button>
+    </div>
+  </div>
+  <div class="t-barra">
+    <label class="campo-sett"><small>Consegna</small>
+      <select id="settimana" aria-label="Settimana di consegna"></select>
+    </label>
+    <div class="passo" role="group" aria-label="Quantità per ogni tocco">
+      <small>Passo</small>
+      <button type="button" data-passo="10">10</button><button type="button" data-passo="50">50</button><button type="button" data-passo="84">84</button><button type="button" data-passo="100" class="on">100</button>
+    </div>
+    <label class="cerca"><span class="lente" aria-hidden="true">⌕</span><input id="cerca" type="search" placeholder="Cerca varietà (es. Sirio, Bonita…)" autocomplete="off" spellcheck="false"></label>
+  </div>
+</header>
+
+<main id="corpo" hidden>
+  <nav class="categorie" id="categorie" aria-label="Categorie"></nav>
+  <div class="filtri" id="filtri" aria-label="Filtri"></div>
+  <section class="titolo-sez" id="titoloSez"></section>
+  <div class="griglia" id="griglia"></div>
+  <p class="vuoto" id="vuoto" hidden>Nessuna varietà trovata. Prova con un’altra parola o togli i filtri.</p>
+</main>
+
+<div class="barra-ordine" id="barraOrdine" hidden>
+  <div><small>Talee</small><b id="bTalee">0</b></div>
+  <div><small>Varietà</small><b id="bVarieta">0</b></div>
+  <button type="button" class="btn primario" id="btnApriOrdine">Il mio ordine</button>
+</div>
+
+<!-- cliente -->
+<dialog id="dlgCliente" class="dlg">
+  <form method="dialog" class="dlg-testa"><h2>Scegli il cliente</h2><button class="x" aria-label="Chiudi">×</button></form>
+  <div class="dlg-corpo">
+    <input id="cercaCliente" class="campo" type="search" placeholder="Cerca cliente…" autocomplete="off">
+    <ul class="lista-clienti" id="listaClienti"></ul>
+    <button type="button" class="btn chiaro" id="btnNuovoCliente">+ Nuovo cliente</button>
+  </div>
+</dialog>
+
+<!-- nuovo/modifica cliente -->
+<dialog id="dlgNuovo" class="dlg">
+  <form id="formCliente" class="dlg-form" autocomplete="off">
+    <div class="dlg-testa"><h2 id="titoloCliente">Nuovo cliente</h2><button type="button" class="x" data-chiudi aria-label="Chiudi">×</button></div>
+    <div class="dlg-corpo">
+      <label>Azienda *<input class="campo" name="nome" required></label>
+      <label>Via<input class="campo" name="via"></label>
+      <div class="due"><label>CAP<input class="campo" name="cap" inputmode="numeric"></label><label>Località<input class="campo" name="loc"></label><label class="stretto">Prov.<input class="campo" name="prov" maxlength="2"></label></div>
+      <div class="due"><label>Telefono<input class="campo" name="tel" inputmode="tel"></label><label>E-mail<input class="campo" name="email" inputmode="email"></label></div>
+      <div class="due"><label>P. IVA<input class="campo" name="piva" inputmode="numeric"></label><label>Cod. fiscale<input class="campo" name="cf"></label></div>
+      <div class="due"><label>Cod. cliente<input class="campo" name="codice"></label><label>Codice univoco<input class="campo" name="univoco"></label></div>
+      <label>Destinazione (se diversa)<input class="campo" name="destinazione"></label>
+      <label>Pagamento abituale<input class="campo" name="pagamento" placeholder="es. Bonifico 60 gg d.f."></label>
+      <label>Banca / IBAN<input class="campo" name="banca"></label>
+    </div>
+    <div class="dlg-piede"><button type="button" class="btn chiaro" data-chiudi>Annulla</button><button class="btn primario" type="submit">Salva cliente</button></div>
+  </form>
+</dialog>
+
+<!-- ordine -->
+<dialog id="dlgOrdine" class="dlg grande">
+  <div class="dlg-testa"><h2>Il mio ordine</h2><button type="button" class="x" data-chiudi aria-label="Chiudi">×</button></div>
+  <div class="dlg-corpo" id="ordineCorpo"></div>
+</dialog>
+
+<!-- invio -->
+<dialog id="dlgInvio" class="dlg">
+  <div class="dlg-testa"><h2>Invia all’azienda</h2><button type="button" class="x" data-chiudi aria-label="Chiudi">×</button></div>
+  <div class="dlg-corpo" id="invioCorpo"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="catalogo.js?v=1"></script>
+<script src="documenti.js?v=1"></script>
+<script src="invio.js?v=1"></script>
+<script src="accesso.js?v=1" data-avvia="app.js?v=1"></script>
+<script src="torna.js?v=1"></script>
+</body>
+</html>
